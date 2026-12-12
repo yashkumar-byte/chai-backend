@@ -17,7 +17,7 @@ export const verifyJWT = asyncHandler(async(req, res, next) => {
         const user = await User.findById(decodedToken?._id).select("-password -refeshToken")
     
         if(!user){
-            throw new APIError(401,"Invalid Access Token")
+            throw new ApiError(401,"Invalid Access Token")
         }
     
         req.user = user;
